@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Secret Chat</title>
+  <style>
+    body { font-family: Arial; text-align: center; background: #111; color: white; }
+    #chat { display: none; }
+    input, button { padding: 10px; margin: 5px; }
+    #messages { margin-top: 20px; }
+  </style>
+</head>
+<body>
+
+<h2>Enter Secret Code</h2>
+<input type="password" id="code" placeholder="Enter Code">
+<button onclick="checkCode()">Enter</button>
+
+<div id="chat">
+  <h2>Secret Chat Room 💬</h2>
+  <input type="text" id="msg" placeholder="Type message">
+  <button onclick="sendMsg()">Send</button>
+  <div id="messages"></div>
+</div>
+
+<script>
+let correctCode = "Gudhiya1220";
+
+function checkCode() {
+  let userCode = document.getElementById("code").value;
+  if(userCode === correctCode){
+    document.getElementById("chat").style.display = "block";
+  } else {
+    alert("Wrong Code!");
+  }
+}
+
+function sendMsg() {
+  let msg = document.getElementById("msg").value;
+  let messages = document.getElementById("messages");
+  let p = document.createElement("p");
+  p.textContent = msg;
+  messages.appendChild(p);
+}
+</script>
+
+</body>
+</html>
